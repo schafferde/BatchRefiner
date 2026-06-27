@@ -31,7 +31,7 @@ An example workflow using BatchRefiner is provided in `example/example_pancreas.
 BatchRefiner postprocesses an existing cell embedding. This package supports directly imputting matrices or providing an AnnData object, used by Scanpy.
 
 ### Matrix input
-The `batchrefine` function accepts a (cells) x (dimensions) matrix `embed`, and outputs a postprocessed version. The input matrix may be a Numpy `ndarray`, Scipy `csr_matrix`, or other array daya type. This function implements scaling, centering, and filtering modes, and both batch $R^2$ and iLISI scoring metrics. Additional metrics can be provided as a user-specified scoring function. 
+The `batchrefine` function accepts a (cells) x (dimensions) matrix `embed`, and outputs a postprocessed version. The input matrix may be a Numpy `ndarray`, Scipy `csr_matrix`, or other array data type. This function implements scaling, centering, and filtering modes, and both batch $R^2$ and iLISI scoring metrics. Additional metrics can be provided as a user-specified scoring function. 
 ```
 from batchrefiner import batchrefine
 #Input data
@@ -156,7 +156,7 @@ AssertionError: daemonic processes are not allowed to have children
 This is likely because both `n_proc` (number of processes used by BatchRefiner) and `n_cores` (number of processes used internally by scib's LISI) are greater than one. Unfortunately, parallelism is only supported at one level for iLISI, so one of those arguments must be 1 (their default). For better performance, it is suggested to set `n_proc=-1` and `n_cores=1`, versus setting `n_proc=1` and `n_cores=(# of CPUs)`. 
 
 ## References
-Schäffer, D. E, Kang, H., Aksu, E. D., Edelman, D., Berger, B.: Ensemble refinement significantly enhances batch integration of scRNA-seq cell embeddings. *In preparation.*
+Schäffer, D. E, Kang, H., Aksu, E. D., Edelman, D., Berger, B.: BatchRefiner: fast, significant improvement in batch integration of scRNA-seq cell embeddings with ensemble refinement. *In preparation.*
 
 Hie, B.L., Kim, S., Rando, T.A., Bryson, B., Berger, B.: Scanorama: integrating large and diverse single-cell
 transcriptomic datasets. *Nat. Protoc.* **19**(8), 2283–2297 (Aug 2024)
