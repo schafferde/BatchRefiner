@@ -1,5 +1,5 @@
 # BatchRefiner
-BatchRefiner is a general postprocessing tool to boost batch integration of scRNA-seq cell embeddings. It uses metrics of batch inetegration to score individual dimensions of an embedding, and then down-weights (scales) or filters out embeddings with a high batch signal (poor score). It is implemented in Python.
+BatchRefiner is a general postprocessing tool to boost batch integration of single-cell omics embeddings, including scRNA-seq and scATAC-seq. It uses metrics of batch integration to score individual dimensions of an embedding, and then down-weights (scales) or filters out embeddings with a high batch signal (poor score). It is implemented in Python.
 
 ## Installation
 
@@ -25,7 +25,7 @@ BatchRefiner requires the following packages:
 
 
 ## Example
-An example workflow using BatchRefiner is provided in `example/example_pancreas.ipynb`. Here, we use Batch $R^2$ to scale PCA embeddings of a small dataset. The dataset includes log-normalized expression data of 8469 pancreatic alpha and beta cells from five batches. These data were normalized and then subset from a [larger dataset](https://zenodo.org/records/7968485) (Hie et al., 2024). The subset dataset is also found in `example/`.
+An example workflow using BatchRefiner is provided in `example/example_pancreas.ipynb`. Here, we use Batch $R^2$ to scale PCA embeddings of a small scRNA-seq dataset. The dataset includes log-normalized expression data of 8469 pancreatic alpha and beta cells from five batches. These data were normalized and then subset from a [larger dataset](https://zenodo.org/records/7968485) (Hie et al., 2024). The subset dataset is also found in `example/`.
 
 ## Usage
 BatchRefiner postprocesses an existing cell embedding. This package supports directly imputting matrices or providing an AnnData object, used by Scanpy.
@@ -156,7 +156,7 @@ AssertionError: daemonic processes are not allowed to have children
 This is likely because both `n_proc` (number of processes used by BatchRefiner) and `n_cores` (number of processes used internally by scib's LISI) are greater than one. Unfortunately, parallelism is only supported at one level for iLISI, so one of those arguments must be 1 (their default). For better performance, it is suggested to set `n_proc=-1` and `n_cores=1`, versus setting `n_proc=1` and `n_cores=(# of CPUs)`. 
 
 ## References
-Schäffer, D. E, Kang, H., Aksu, E. D., Edelman, D., Berger, B.: BatchRefiner: fast, significant improvement in batch integration of scRNA-seq cell embeddings with ensemble refinement. *In preparation.*
+Schäffer, D. E, Kang, H., Aksu, E. D., Edelman, D., Berger, B.: BatchRefiner: fast, significant improvement in batch integration of single-cell embeddings with ensemble refinement. *In preparation.*
 
 Hie, B.L., Kim, S., Rando, T.A., Bryson, B., Berger, B.: Scanorama: integrating large and diverse single-cell
 transcriptomic datasets. *Nat. Protoc.* **19**(8), 2283–2297 (Aug 2024)
