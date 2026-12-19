@@ -66,13 +66,11 @@ def batchrefine(embed, batch_labels, mode="scale", metric="r2", keep_scores=Fals
     n_proc = min(os.cpu_count(), n_proc)
 
     #Compute scores
-    with warnings.catch_warnings():
-        warnings.simplefilter("ignore", category=FutureWarning)
-        if n_proc == 1:
-            scores = np.asarray([partial_score(d) for d in dimensions])
-        else:
-            with Pool(n_proc) as p:
-                scores = np.asarray(p.map(partial_score, dimensions))
+    if n_proc == 1:
+        scores = np.asarray([partial_score(d) for d in dimensions])
+    else:
+        with Pool(n_proc) as p:
+            scores = np.asarray(p.map(partial_score, dimensions))
 
     #BatchRefiner
     if mode == "scale":
